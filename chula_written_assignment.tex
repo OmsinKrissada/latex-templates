@@ -1,0 +1,109 @@
+\documentclass[a4paper]{article} 
+
+% I made this doc by editing the template at https://www.overleaf.com/latex/templates/trinity-college-dublin-simple-slash-module-report-style/swvvktznrqbd
+
+% Use XeLaTex or LuaLaTex to compile
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+
+\usepackage{fontspec}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{minted,breakable,xparse,skins}
+
+% \usepackage{epigraph}
+
+% Snippet from https://tex.stackexchange.com/questions/475826/how-to-present-a-python-code-snippet-efficiently-in-latex
+\definecolor{bg}{gray}{0.95}
+\DeclareTCBListing{mintedbox}{O{}m!O{}}{%
+  breakable=true,
+  listing engine=minted,
+  listing only,
+  minted language=#2,
+  minted style=default,
+  minted options={%
+    linenos,
+    gobble=0,
+    breaklines=true,
+    breakafter=,,
+    fontsize=\small,
+    numbersep=8pt,
+    #1},
+  boxsep=0pt,
+  left skip=0pt,
+  right skip=0pt,
+  left=25pt,
+  right=0pt,
+  top=3pt,
+  bottom=3pt,
+  before skip=12pt,
+  after skip=12pt,
+  % arc=5pt,
+  leftrule=0pt,
+  rightrule=0pt,
+  bottomrule=0pt,
+  toprule=0pt,
+  % colback=bg,
+  % colframe=orange!70,
+  enhanced,
+  overlay={%
+    \begin{tcbclipinterior}
+    \fill[gray!20!white] (frame.south west) rectangle ([xshift=20pt]frame.north west);
+    \end{tcbclipinterior}},
+  #3}
+
+% font for line number
+\renewcommand{\theFancyVerbLine}{%
+  \textcolor{gray}{\scriptsize\arabic{FancyVerbLine}}%
+}
+
+%% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=.,urlcolor=blue]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+
+\usepackage{indentfirst}
+
+\title{\textbf{\docTitle} \\ \docSubtitle}
+\author{\authorName}
+\fancyhead[L]{\docTitle}
+\fancyhead[R]{\authorName}
+
+% ---------- START DOC CONFIG ----------
+\newcommand{\docTitle}{Lab 0}
+\newcommand{\docSubtitle}{Answer Sheet}
+\newcommand{\authorName}{First Last 663xxxxx21}
+% \date{}
+
+% \setmainfont{CHULALONGKORN}
+% \renewcommand{\familydefault}{\sfdefault}
+% \setmonofont{JetBrains Mono}[Contextuals=Alternate]
+% ----------  END DOC CONFIG  ----------
+
+\begin{document}
+\maketitle
+% \tableofcontents
+
+\section{Code Snippet Example}
+\begin{mintedbox}{python}
+language = 'Python'
+print(f'This is {language}')
+s = f'This is how to add code snippet.'
+print(s)
+\end{mintedbox}
+
+See second page \rightarrow
+
+\newpage
+
+Look at header
+
+\end{document}
